@@ -81,10 +81,11 @@ python -c "import secrets; print(secrets.token_urlsafe(50))"
 
 Los necesita el workflow de despliegue, no los micros. Dependen del clúster de Kubernetes que se elija y los define la tarea de despliegue:
 
-| Secret                          | Para                                         | Estado                                          |
-| ------------------------------- | -------------------------------------------- | ----------------------------------------------- |
-| Acceso al clúster de Kubernetes | Que el workflow pueda desplegar              | Pendiente de elegir el clúster                  |
-| Token de lectura de GHCR        | Descargar las imágenes, solo si son privadas | Pendiente de ver la visibilidad de las imágenes |
+| Secret                          | Para                            | Estado                         |
+| ------------------------------- | ------------------------------- | ------------------------------ |
+| Acceso al clúster de Kubernetes | Que el workflow pueda desplegar | Pendiente de elegir el clúster |
+
+Las imágenes de `ghcr.io/fis-library` son públicas, así que el clúster las descarga sin token.
 
 ## Cómo crear un secreto
 
