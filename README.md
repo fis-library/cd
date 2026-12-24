@@ -28,6 +28,17 @@ plantilla (cd) ──► Dockerfile en el repo del micro ──► CI (ci) const
 
 La CI y el gateway tienen sus propios responsables y su propia documentación. Si algo de este repo no cuadra con lo que dicen sus README, manda lo que digan ellos: avisad para corregirlo aquí.
 
+## Haced pública la imagen de vuestro micro
+
+GitHub crea cada imagen de GHCR como **privada**, y no se puede cambiar por defecto. Las imágenes tienen que ser públicas para que el compose global y el clúster puedan descargarlas sin token.
+
+Cada grupo lo hace **una sola vez**, después de que la CI publique su imagen por primera vez:
+
+1. En [github.com/orgs/fis-library/packages](https://github.com/orgs/fis-library/packages), abrid el paquete de vuestro micro (se llama como el repo, por ejemplo `g2-buddy-reads`).
+2. **Package settings** → **Change visibility** → **Public**.
+
+Las etiquetas que se publiquen después ya son públicas.
+
 ## Lo que asumen las plantillas
 
 Salen de las [convenciones comunes](https://github.com/fis-library/docs/blob/main/infrastructure/conventions.md) del equipo:
