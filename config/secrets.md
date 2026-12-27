@@ -61,6 +61,7 @@ Las variables propias de un micro ya llevan su prefijo (`AUTH_STRIPE_SECRET_KEY`
 | `ENV`, `LOG_LEVEL`     | No                           | Fijo en la configuración del despliegue: `prod`, `INFO` | —                                  |
 | `PORT`                 | No                           | No hace falta: la imagen ya usa el 8000                 | —                                  |
 | `<PREFIJO>...` propias | Según la variable            | Secret o Variable con el mismo nombre                   | El micro                           |
+| `AUTH_JWT_PRIVATE_KEY` | **Sí** (firma los JWT)       | Secret `AUTH_JWT_PRIVATE_KEY`, solo para Auth           | G1 (Auth)                          |
 
 Las claves de Django se generan con:
 
@@ -76,6 +77,21 @@ python -c "import secrets; print(secrets.token_urlsafe(50))"
 | `SPACE_URL`      | No                                   | Variable `SPACE_URL`      | Bloque 5 (pricing)                                                                           |
 | `SPACE_API_KEY`  | **Sí**                               | Secret `SPACE_API_KEY`    | Bloque 5 (pricing)                                                                           |
 | `BROKER_URL`     | **Sí** (lleva usuario y contraseña)  | Secret `BROKER_URL`       | Bloque 3 (broker). Si da un usuario distinto a cada micro, pasa a ser `<PREFIJO>BROKER_URL` |
+
+### Las claves del JWT
+
+`AUTH_JWT_PRIVATE_KEY` y `JWT_PUBLIC_KEY` son pareja: se crean juntas y, si se cambia una, se cambia la otra. Las crea G1 una sola vez, **en una carpeta fuera de cualquier repo**. En Windows, con Git Bash, que ya trae `openssl`:
+
+```bash
+openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out jwt-private.pem
+openssl pkey -in jwt-private.pem -pubout -out jwt-public.pem
+```
+
+1. Crea el **secret** `AUTH_JWT_PRIVATE_KEY` con todo el contenido de `jwt-private.pem`, incluidas las líneas `BEGIN` y `END`.
+2. Crea la **variable** `JWT_PUBLIC_KEY` con todo el contenido de `jwt-public.pem`.
+3. Borra `jwt-private.pem`. GitHub no deja volver a ver un secret: si se pierde, se crea otra pareja.
+
+Al cambiar la pareja hay que volver a desplegar Auth y todos los micros a la vez, y los tokens ya emitidos dejan de valer.
 
 ## Secretos del propio despliegue
 
